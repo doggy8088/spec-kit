@@ -88,6 +88,8 @@ specify workflow run my-workflow --input spec="Build a kanban board"
 
 請將範例中繼資料、相容性需求、URL 與摘要，替換為此發行版本的真實值。請保持 `requires` 與定義一致。目前的發行版本保留在最上層；歷史版本請依型錄參考所述使用 `releases`。
 
+[社群工作流程目錄](../community/workflows.md)及其詳細頁面會在文件建置期間由這個型錄產生。請勿另外維護一份 Markdown 清單，也不要編輯產生的頁面。若要在本機預覽型錄變更，請在執行 DocFX 之前先跑 `python3 docs/generate_workflows.py`；加上 `--fetch-stars` 可重新整理建置期的儲存庫星星數。
+
 請提交一份聚焦的型錄 PR，其中包含：
 
 - 工作流程 ID、名稱、版本、儲存庫與授權。

@@ -51,7 +51,6 @@ safe-outputs:
     max: 1
     allowed-files:
       - bundles/catalog.community.json
-      - docs/community/bundles.md
     protected-files:
       policy: blocked
       exclude:
@@ -368,29 +367,16 @@ PR 建立成功後，`conclusion` job 也會獨立於代理之外套用這些 is
 python3 -c "import json; json.load(open('bundles/catalog.community.json')); print('Valid JSON')"
 ```
 
-## 步驟 5——更新社群文件
+## 步驟 5——型錄產生的社群文件
 
-在 `docs/community/bundles.md` 中新增或更新套件組。列依套件組名稱的
-字母順序排列：
-
-```text
-| <Name> | <Description> | `<role>` | <component counts> | <None or documented> | [<repo-name>](<repository>) |
-```
-
-在呈現該列之前，將每個源自使用者的顯示值轉換為單行純文字：將 CR/LF
-序列摺疊為空格、移除控制字元，並以反斜線逸出 `\`、`|`、反引號、`*`、
-`_`、`[`、`]`、`<` 與 `>`。驗證過的 HTTPS GitHub 儲存庫 URL 僅作為
-Markdown 連結目的地，原樣不變。
-
-元件計數以精簡方式呈現，省略計數為零的元件類型。無需伴隨型錄時
-使用 `None`，否則使用 `Documented`；實際 URL 以儲存庫 README 為準。
+文件建置會直接由型錄產生社群套件組目錄與詳細頁面。請勿編輯 `docs/community/bundles.md` 或產生的文件。儲存庫 README 仍是所需元件型錄 URL 與設定命令的來源。
 
 ## 步驟 6——建立草稿 Pull Request
 
 建立一個草稿 pull request。
 
 這個由儲存庫擁有的 gh-aw 維護工作流程不執行貢獻者未結 PR 數量檢查，
-也不要求確認。驗證成功且允許的型錄／文件檔案更新完成後，無論提交者
+也不要求確認。驗證成功且允許的型錄更新完成後，無論提交者
 或提出帳號目前有多少未結 PR，一律發出已設定的草稿 `create_pull_request`
 安全輸出。
 
@@ -401,7 +387,7 @@ Markdown 連結目的地，原樣不變。
 - 新標題：`Add <Bundle Name> bundle to community catalog`
 - 更新標題：`Update <Bundle Name> bundle to v<version>`
 
-提交訊息與 PR 說明必須摘要型錄與文件的變更、列出驗證結果、包含
+提交訊息與 PR 說明必須摘要型錄變更、列出驗證結果、包含
 `Closes #${{ github.event.issue.number }}`，並以 `cc @<issue-author>`
 提及提交者。
 
@@ -413,9 +399,8 @@ Assisted-by: GitHub Copilot (model: <name-if-known>, autonomous)
 
 ## 重要規則
 
-- 只修改 `bundles/catalog.community.json` 與
-  `docs/community/bundles.md`。
-- JSON 項目依 ID 排序，文件列依名稱排序。
+- 只修改 `bundles/catalog.community.json`。
+- JSON 項目依 ID 排序；文件於建置時產生。
 - 絕對不要將社群套件組的 `verified` 欄位設為 true。
 - 絕對不要新增、啟用或更改提交型錄的政策。
 - 絕對不要將驗證描述為安全稽核或背書。

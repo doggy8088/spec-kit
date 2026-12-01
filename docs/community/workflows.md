@@ -7,15 +7,9 @@
 
 ## 可用的工作流程
 
-以下為[社群工作流程型錄](https://github.com/github/spec-kit/blob/main/workflows/catalog.community.json)中的項目：
+這個目錄是由[社群工作流程型錄](https://github.com/github/spec-kit/blob/main/workflows/catalog.community.json)依名稱字母順序產生的。詳細頁面會顯示發行版本連結、宣告的需求與原始碼審查指引。整合篩選條件反映作者宣告的替代選項，而非已驗證的相容性；缺少宣告並不代表支援所有整合。儲存庫星星數是在文件建置時擷取的，不代表背書。
 
-| 工作流程 | 版本 | 說明 |
-| --- | --- | --- |
-| [ADO story lifecycle](https://github.com/praveenlavu/spec-kit-ado/tree/v0.4.0/workflows/ado-lifecycle) (`ado-lifecycle`) | 0.4.0 | 將 Azure DevOps story 推向已開啟的 pull request，過程中提供預覽，並在每次 Azure Boards 或 PR 變更時設有人類關卡與套用步驟 |
-| [GitHub issue lifecycle](https://github.com/praveenlavu/spec-kit-ghp/tree/v0.1.2/workflows/ghp-lifecycle) (`ghp-lifecycle`) | 0.1.2 | 將 GitHub story issue 推向已開啟的 pull request，過程中提供預覽，並在每次 GitHub issue、Project 或 PR 變更時設有人類關卡與套用步驟 |
-| [Spec Kit lifecycle for Jira](https://github.com/praveenlavu/spec-kit-jira/tree/v0.1.0/workflows/jira-lifecycle) (`jira-lifecycle`) | 0.1.0 | 將 Jira Cloud story 推向已開啟的 pull request，過程中提供預覽，並在每次 Jira 或 PR 變更時設有人類關卡與套用步驟 |
-| [Guided SDD Pipeline](https://github.com/domattioli/spec-kit-workflow-pipeline) (`pipeline`) | 1.1.0 | 串連 specify、clarify、plan、tasks、analyze、implement 與 converge，設有 clarify 關卡與實作後的收斂迴圈 |
-| [Full SDD Cycle - no gates](https://github.com/clintcparker/speckit-addons/tree/yolo-v0.1.0/workflows/yolo) (`yolo`) | 0.1.0 | 執行 specify、plan、tasks 與 implement，不設審查關卡 |
+[!INCLUDE [Community workflow directory](../_generated/workflow-directory.md)]
 
 這些是社群定義的工作流程，與 Spec Kit 內建的工作流程不同。請檢視啟用的來源與公告的 release：
 

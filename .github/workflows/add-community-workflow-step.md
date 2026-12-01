@@ -58,7 +58,6 @@ safe-outputs:
     max: 1
     allowed-files:
       - workflows/step-catalog.community.json
-      - docs/community/workflow-steps.md
     protected-files:
       policy: blocked
       exclude:
@@ -383,10 +382,9 @@ python3 .github/scripts/validate_community_workflow_step.py snapshot --submissio
 在 PR 發佈之前不要加上 `validation-passed`；conclusion job 只在
 安全輸出處理成功且 PR 建立之後，才套用它並移除過期的失敗／資訊標籤。
 
-## 4. 更新型錄與文件
+## 4. 更新型錄
 
-只編輯 `workflows/step-catalog.community.json` 與
-`docs/community/workflow-steps.md`。
+只編輯 `workflows/step-catalog.community.json`。
 
 使用驗證過的中繼資料與計算出的逐檔摘要。如上所述保留歷史。
 將 `verified` 設為 `false`，將項目與最上層的 `updated_at` 設為今天
@@ -395,22 +393,7 @@ UTC 日期的午夜，`created_at` 只為新項目設定。以 Step ID 排序項
 完整的 JSON，不要匯入提交的步驟。使用驗證工具的 `expected_catalog`
 快照執行型錄更新；不要憑記憶重建歷史或時間戳。
 
-在 Available Step Types 表格中新增或更新一列，依 Step Type Name 排序。
-與其他社群提交表格一樣，此表格不將套件作者與維護者混為一談，
-也不收集獨立的 Maintainer 欄位。Author 只保留在型錄與資訊清單
-對應檢查中：
-
-```text
-| [<Name>](<repository>) (`<step-id>`) | <version> | <Description> |
-```
-
-將使用者顯示值中的換行摺疊並移除控制字元。逸出反斜線、直線、
-反引號、Markdown 格式、方括號與角括號；只有驗證過的儲存庫 URL
-用作連結目的地。不要取代周圍的指南內容。
-處理不相關的提交時，保留既有的 Decision 清單及其相容性／相依性
-註記與散文中的維護者歸屬。絕對不要以套件 Author 取代維護者歸屬。
-對於已列出且有版本專屬註記的步驟更新，依驗證過的發行文件更新
-那些註記。
+文件建置會由型錄產生依字母排序的社群目錄與詳細頁面。請勿編輯 `docs/community/workflow-steps.md`、產生的文件或第二份 Markdown 表格。Author 只保留在型錄與資訊清單對應檢查中；它不是維護者歸屬。套件與提交指引以 `docs/workflow-steps/publishing.md` 為準；`docs/workflow-steps/decision.md` 中的版本專屬註記仍是歷史指引，不是現行版本列表。請勿修改那些註記。
 
 在發出 PR 安全輸出之前，驗證產生的型錄：
 
@@ -426,7 +409,7 @@ python3 .github/scripts/validate_community_workflow_step.py generated --submissi
 ## 5. 建立一個草稿 PR
 
 這個由儲存庫擁有的 gh-aw 維護工作流程不執行貢獻者未結 PR 數量檢查，
-也不要求確認。驗證成功且允許的型錄／文件檔案更新完成後，無論提交者
+也不要求確認。驗證成功且允許的型錄更新完成後，無論提交者
 或提出帳號目前有多少未結 PR，一律發出已設定的草稿 `create_pull_request`
 安全輸出。
 

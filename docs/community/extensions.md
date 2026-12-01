@@ -198,6 +198,7 @@
 | SpecKit Grill Me | 詳盡釐清規格，並可選擇性地同步標準領域知識 | `process` | 讀寫 | [speckit-grill-me](https://github.com/yoshi1220/speckit-grill-me) |
 | Spec Status | 代理技能會讀取 `spec status` 輸出並轉為下一步行動，包含角色專屬的審查檢視、診斷說明、相依性解除阻礙，以及在標記工作為已驗證前的整備檢查。 | `visibility` | 讀寫 | [spec-status](https://github.com/tosin2013/spec-status) |
 | SpecTest | 從規格標準自動產生測試鷹架、對應涵蓋範圍，並找出未測試的需求 | `code` | 讀寫 | [spec-kit-spectest](https://github.com/Quratulain-bilal/spec-kit-spectest) |
+| specview — Spec Kit 功能的瀏覽器審閱 | 在瀏覽器中審閱 Spec Kit 功能：連結的規格、計畫與任務、行內留言、待決定的代理發現——備註會回傳給你的代理。 | `visibility` | 讀寫 | [speckit-specview](https://github.com/artemsky/speckit-specview) |
 | Squad Bridge | 從你的 Speckit 規格與任務啟動並同步 Squad 代理團隊。 | `process` | 讀寫 | [spec-kit-squad](https://github.com/jwill824/spec-kit-squad) |
 | Staff Review Extension | 資深工程師層級的程式碼審查，對照規格驗證實作、檢查安全、效能與測試涵蓋範圍 | `code` | 唯讀 | [spec-kit-staff-review](https://github.com/arunt14/spec-kit-staff-review) |
 | Status Report | 規格驅動工作流程的專案狀態、功能進度與下一步行動建議 | `visibility` | 唯讀 | [Open-Agent-Tools/spec-kit-status](https://github.com/Open-Agent-Tools/spec-kit-status) |

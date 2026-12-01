@@ -40,6 +40,8 @@ specify workflow step add my-step --from https://example.com/my-step.zip
 
 `--from` 接受 `.zip`、`.tar.gz` 或 `.tgz` 封存檔（裸的 `step.yml` URL **不是**套件）。封存檔可以將 `step.yml` 與 `__init__.py` 放在其根目錄，或恰好一個頂層目錄之下；無關的頂層同層項目會被拒絕。由於步驟套件包含可執行的 Python，直接 URL 安裝會在任何網路請求之前，顯示預設拒絕的信任確認；拒絕即取消，不發出請求，也不產生錯誤。需要 HTTPS（HTTP 僅允許用於 loopback 主機），重新導向必須保持安全，且下載有大小上限。
 
+安裝之前，請先計算下載封存檔的 SHA-256，並與你信任的來源所提供的發佈者摘要比對（若有的話）。若無可用的摘要，請先取得可信任的摘要；比對不符時立即停止。直接安裝程式不接受也不驗證封存檔摘要，而步驟型錄的 `sha256` 對應表涵蓋的是個別檔案，而非封存檔位元組。若要安裝你驗證過的確切位元組，請檢查並解開封存檔，再對其完整的本機套件目錄使用 `--dev`。之後的 `--from` 命令會重新下載。摘要只能證明完整性，不能證明程式碼安全。
+
 ### 從型錄安裝
 
 ```bash
@@ -49,7 +51,7 @@ specify workflow step add my-step
 型錄安裝會從作用中的步驟型錄解析個別檔案 URL，然後走與 `--dev` 和 `--from` 相同的驗證與提交路徑。僅供探索的型錄無法從中安裝。
 
 若要將自訂步驟類型提交到僅供探索的社群型錄，請遵從
-[社群工作流程步驟](../community/workflow-steps.md)。提交使用以標籤釘選的個別檔案 URL 與逐檔案摘要；維護者驗證的是中繼資料與發佈證據，而非提交的程式碼。
+[發佈工作流程步驟](publishing.md)。提交使用以標籤釘選的個別檔案 URL 與逐檔案摘要；維護者驗證的是中繼資料與發佈證據，而非提交的程式碼。
 
 型錄歷史與確切版本選取，請參閱[步驟版本](catalogs.md#步驟發行版本)。
 
@@ -64,7 +66,7 @@ specify workflow step add my-step --from https://example.com/my-step.zip --force
 
 ### 列出、執行與移除
 
-已安裝的自訂步驟會出現在 `specify workflow step list` 中，並由 `workflow add`、`workflow run` 與 `workflow resume` 自動載入。移除方式：
+已安裝的自訂步驟會出現在 `specify workflow step list` 中，並由 `workflow add`、`workflow update`、`workflow run` 與 `workflow resume` 自動載入。載入時會以你的權限執行匯入階段的 Python，即使在檢查工作流程更新或執行任何特定自訂步驟之前。移除方式：
 
 ```bash
 specify workflow step remove my-step

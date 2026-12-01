@@ -12,10 +12,13 @@
    dotnet tool install -g docfx
    ```
 
-2. 從本機型錄產生社群預設集目錄：
+2. 從本機型錄產生社群預設集、套件組、工作流程與工作流程步驟目錄：
 
    ```bash
    python3 docs/generate_presets.py --fetch-stars
+   python3 docs/generate_bundles.py --fetch-stars
+   python3 docs/generate_workflows.py --fetch-stars
+   python3 docs/generate_workflow_steps.py --fetch-stars
    ```
 
 3. 建置文件：
@@ -27,7 +30,7 @@
 
 4. 在瀏覽器開啟 `http://localhost:8080` 檢視文件。
 
-編輯 `presets/catalog.community.json` 後請再次執行產生器。它會建立被忽略的 `_generated/preset-directory.md` 內含檔與 `community/presets/*.md` 詳細頁面，並移除已刪除項目的頁面。請勿編輯這些產生的檔案。該目錄只使用型錄的中繼資料：建置時不會擷取或執行第三方預設集內容。使用 `--fetch-stars` 時，它會針對每個儲存庫向 GitHub API 讀取一次星數。請設定 `GH_TOKEN` 或 `GITHUB_TOKEN` 以取得經驗證的 API 額度；部署工作流程會使用其儲存庫權杖。星數反映上次建置時的數值，共用的儲存庫會有相同的星數。查詢失敗時會產生警告並顯示「Stars unavailable」，絕不會憑空編出零。離線建置時請省略 `--fetch-stars`，星數會顯示為無法取得。它的搜尋、標籤與排序控制項能強化一份完整的靜態清單；即使沒有 JavaScript，該清單仍可閱讀。
+編輯 `presets/catalog.community.json`、`bundles/catalog.community.json`、`workflows/catalog.community.json` 或 `workflows/step-catalog.community.json` 後，請再次執行對應的產生器。它們會建立被忽略的 `_generated/preset-directory.md`、`_generated/bundle-directory.md`、`_generated/workflow-directory.md` 與 `_generated/workflow-step-directory.md` 內含檔，以及 `community/presets/*.md`、`community/bundles/*.md`、`community/workflows/*.md` 與 `community/workflow-steps/*.md` 詳細頁面，並移除已刪除項目的頁面。請勿編輯這些產生的檔案。該目錄只使用型錄的中繼資料：建置時不會擷取或執行第三方預設集、套件組、工作流程或可執行步驟套件內容。步驟頁面沿用工作流程目錄的樣式表與建置期星數查詢；只有工作流程有整合篩選條件。使用 `--fetch-stars` 時，它會針對每個儲存庫向 GitHub API 讀取一次星數。請設定 `GH_TOKEN` 或 `GITHUB_TOKEN` 以取得經驗證的 API 額度；部署工作流程會使用其儲存庫權杖。星數反映上次建置時的數值，共用的儲存庫會有相同的星數。查詢失敗時會產生警告並顯示「Stars unavailable」，絕不會憑空編出零。離線建置時請省略 `--fetch-stars`，星數會顯示為無法取得。搜尋、標籤、角色／團隊（套件組）、宣告的整合（工作流程）與排序控制項能強化完整的靜態清單；即使沒有 JavaScript，該清單仍可閱讀。
 
 ## 結構
 
@@ -96,7 +99,8 @@ Overview 的支援頁面位於 `overview/` 之下，`index.md` 仍為網站首�
 - `community/extensions.md` - 社群擴充功能清單
 - `community/integrations.md` - 社群整合探索與貢獻
 - `community/workflows.md` - 社群工作流程清單與貢獻
-- `community/workflow-steps.md` - 社群步驟清單與提交合約
+- `community/workflow-steps.md` - 型錄產生的社群步驟目錄
+- `workflow-steps/decision.md` - Decision 0.9.0 版本專屬相依性說明
 - `integrations/index.md` - 整合型錄與共用設定指引
 - `integrations/cli.md` - 共用整合管理 CLI 參考
 - `integrations/api.md` - 公開 Python 配接器與檔案所有權合約
@@ -108,4 +112,4 @@ Overview 的支援頁面位於 `overview/` 之下，`index.md` 仍為網站首�
 
 ## 部署
 
-文件、社群預設集型錄與文件工作流程在 `zh-tw` 分支上的變更，會觸發一般的 GitHub Pages 部署。每次建置都會產生預設集目錄與詳細頁面，並在執行 DocFX 之前重新整理儲存庫星數。手動執行使用相同路徑；沒有另外的每週排程。工作流程定義於 `.github/workflows/docs.yml`，且只在本儲存庫中執行。
+文件、社群預設集、套件組、工作流程或工作流程步驟型錄，以及文件工作流程在 `zh-tw` 分支上的變更，會觸發一般的 GitHub Pages 部署。每次建置都會產生預設集、套件組、工作流程與工作流程步驟目錄及詳細頁面，並在執行 DocFX 之前重新整理儲存庫星數。每週一 04:17 UTC 的定期執行會以相同路徑重新整理網站與建置期星數；它不會把星數寫回型錄。工作流程定義於 `.github/workflows/docs.yml`，且只在本儲存庫中執行。

@@ -1,6 +1,6 @@
 # 發布套件組
 
-請發布具版本的套件組成品，測試其散佈途徑，再透過 Bundle Submission issue 提交中繼資料。新項目、版本更新與修復都使用相同的 issue 流程。請勿以手動編輯社群型錄或其文件表格來取代提交。
+請發布具版本的套件組成品，測試其散佈途徑，再透過 Bundle Submission issue 提交中繼資料。新項目、版本更新與修復都使用相同的 issue 流程。請勿以手動編輯社群型錄來取代提交。文件目錄是由型錄產生的，不另行維護。
 
 社群發布不是程式碼認證。維護者會檢查中繼資料、連結、成品一致性與提交的安裝證據；他們不會審查、稽核、背書或支援套件組程式碼或其安裝的元件。使用者在安裝前必須自行審查這些元件。
 
@@ -72,8 +72,8 @@ specify bundle install team-setup
 1. issue 表單會套用 `triage-must-have` 的收件判定。這不會啟動型錄驗證。
 2. 維護者在分流期間審查 issue，並另外套用 `bundle-submission` 以啟動自動化工作流程。貢獻者不需要自行套用或要求該標籤。
 3. 自動化會驗證欄位、儲存庫／文件可用性、資訊清單一致性、授權可用性、release 釘選、實際成品下載與選用的檢查碼、型錄形狀、必需的型錄，以及測試證明。它不會執行下載的內容，也不會稽核程式碼。
-4. 成功時，自動化會提議一份更新 `bundles/catalog.community.json` 與 `docs/community/bundles.md` 的草稿 pull request。它會記錄實際下載的封存檔 SHA-256，並保持 `verified: false`。
-5. 維護者審查型錄變更，核准後合併。該項目便可透過 `specify bundle search` 探索。
+4. 成功時，自動化會提議一份更新 `bundles/catalog.community.json` 的草稿 pull request。它會記錄實際下載的封存檔 SHA-256，並保持 `verified: false`。
+5. 維護者審查型錄變更，核准後合併。該項目便可透過 `specify bundle search` 探索，並出現在文件網站上產生的社群目錄與詳細頁面中。
 
 確認的提交缺陷會收到 `validation-failed` 與修正細節。權限、網路或工具阻礙會回報為 blocked，不是通過的檢查，也不必然是套件組的缺陷。檢查碼不符或觀察到成品遺失，屬於提交失敗。
 
