@@ -7,7 +7,12 @@
 
 ## 可用的整合
 
-目前[社群整合型錄](https://github.com/github/spec-kit/blob/main/integrations/catalog.community.json)沒有任何項目。內建整合隨 CLI 一同提供，另列於整合目錄。
+[!INCLUDE [Community integration directory](../_generated/integration-directory.md)]
+
+此目錄產生自
+[社群整合型錄](https://github.com/github/spec-kit/blob/main/integrations/catalog.community.json)。
+內建整合隨 CLI 一同提供，另列於
+[整合目錄](../integrations/index.md)。
 
 檢視專案中啟用的來源並搜尋其中繼資料：
 

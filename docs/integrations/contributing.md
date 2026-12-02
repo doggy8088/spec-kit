@@ -76,6 +76,8 @@ checkout 設定請參閱[本機開發](../how-to/local-development.md)。請遵�
    - 指向你的整合儲存庫的連結
    - 確認 `integration.yml` 有效
 
+社群目錄與詳細頁面會在一般文件建置期間從型錄產生。請勿編輯 `docs/community/integrations.md`，也不要為型錄項目另外新增一份 Markdown 清單。僅改型錄的變更會在合併後觸發部署；每週一 04:17 UTC 的共用重建會重新整理儲存庫星數，不會把星數寫回型錄。請參閱[本機建置說明](../README.md#building-locally)以預覽你的項目。
+
 ### 版本更新
 
 若要更新你在型錄中的整合版本：

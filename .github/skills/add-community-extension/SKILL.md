@@ -1,6 +1,6 @@
 ---
 name: add-community-extension
-description: '從 GitHub 議題提交將社群擴充功能加入 Spec Kit 型錄。適用於：處理擴充功能提交議題、驗證型錄項目、更新 catalog.community.json 與 docs/community/extensions.md、建立 PR。不適用於：從零建立新的擴充功能，或第一方擴充功能工作。'
+description: '從 GitHub 議題提交將社群擴充功能加入 Spec Kit 型錄。適用於：處理擴充功能提交議題、驗證型錄項目、更新 catalog.community.json、建立 PR。不適用於：從零建立新的擴充功能，或第一方擴充功能工作。'
 argument-hint: '擴充功能提交的 GitHub 議題 URL 或編號'
 ---
 
@@ -12,7 +12,7 @@ argument-hint: '擴充功能提交的 GitHub 議題 URL 或編號'
 
 - 已提交新的 `[Extension]` 提交議題
 - 既有擴充功能提交更新議題（新版本、變更的中繼資料）
-- 需要在 `extensions/catalog.community.json` 與 `docs/community/extensions.md` 中新增或更新社群擴充功能
+- 需要在 `extensions/catalog.community.json` 中新增或更新社群擴充功能
 
 ## 流程
 
@@ -106,20 +106,9 @@ argument-hint: '擴充功能提交的 GitHub 議題 URL 或編號'
 python3 -c "import json; json.load(open('extensions/catalog.community.json')); print('Valid JSON')"
 ```
 
-### 5. 新增或更新 `docs/community/extensions.md` 的社群擴充功能表格
+### 5. 型錄產生的社群文件
 
-**新增擴充功能：**依擴充功能名稱的**字母順序**，將新的一列插入 `# Community Extensions` 表格。
-
-**更新：** 找到既有列並原地更新說明或其他變更欄位。
-
-依擴充功能的行為判斷類別與效果：
-
-```
-| <Name> | <Description> | `<category>` | <Effect> | [<repo-name>](<repository-url>) |
-```
-
-**Category** — 自由格式；常見值：`docs`、`code`、`process`、`integration`、`visibility`
-**Effect** — 在 `extension.yml` 與 `catalog.community.json` 中寫入標準值 `read-only` 或 `read-write`；僅在文件表格顯示時使用 `Read-only`／`Read+Write`
+文件建置會直接從型錄產生社群擴充功能目錄與詳細頁面。請勿編輯 `docs/community/extensions.md` 或產生的文件。請在型錄中保留作者宣告的類別與效果；缺少這些選填欄位時直接省略，不要自行推斷。類別為自由格式；效果必須是 `read-only` 或 `read-write`。
 
 ### 6. 提交、推送並開啟 PR
 
@@ -134,14 +123,13 @@ git checkout -b update-<extension-id>-extension
 ```
 
 ```bash
-git add extensions/catalog.community.json docs/community/extensions.md
+git add extensions/catalog.community.json
 
 # 新增擴充功能
 git commit -m "Add <Name> extension to community catalog
 
 Add <id> extension submitted by @<issue-author> to:
 - extensions/catalog.community.json (alphabetical order)
-- docs/community/extensions.md community extensions table
 
 Closes #<issue-number>"
 
@@ -150,7 +138,6 @@ git commit -m "Update <Name> extension to v<version>
 
 Update <id> extension submitted by @<issue-author>:
 - extensions/catalog.community.json (version, download_url, etc.)
-- docs/community/extensions.md community extensions table
 
 Closes #<issue-number>"
 
@@ -165,7 +152,7 @@ git push origin <branch-name>
 
 ## 常見陷阱
 
-- **字母順序很重要** — JSON 中的項目必須依 ID 排序，文件表格中的項目必須依名稱排序。
+- **字母順序很重要** — JSON 中的項目必須依 ID 排序；文件在產生期間自動排序。
 - **不要忘記型錄的 `updated_at`** — `catalog.community.json` 的頂層時間戳記必須更新。
 - **編輯後驗證 JSON** — 尾隨逗號或缺少大括號都會破壞型錄。
 - **使用 `Closes` 而非 `Fixes`** — `Closes #N` 是提交議題的正確關鍵字。

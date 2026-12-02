@@ -2,6 +2,31 @@
 
 <!-- 在此註解下方插入新的變更記錄 -->
 
+## [1.4.6] - 2026-12-01
+
+### 變更
+
+- fix(presets)：在 replace-section 之後，讓下一個標題保持在自己的行 (#5586)
+- fix：在型錄移除輸出中跳脫型錄名稱 (#5582)
+- 將 Security Governance 預設集更新至 v0.7.5 (#5656)
+- 將 Spekkr Codec 擴充功能加入社群型錄 (#5655)
+- 將 GitLab Integration 擴充功能加入社群型錄 (#5654)
+- feat(docs)：產生社群工作流程步驟目錄 (#5648)
+- feat(docs)：產生社群工作流程目錄 (#5645)
+- feat(docs)：託管可搜尋的社群套件組目錄 (#5644)
+- fix：在 create-new-feature 與 setup-plan 指令碼中代換 [DATE] (#5608)
+- chore(deps)：將 DavidAnson/markdownlint-cli2-action 升級 (#5597)
+- chore(deps)：將 codeql-action 群組升級 2 項 (#5595)
+- 將 Project Statistics Governance 預設集更新至 v0.1.5 (#5640)
+- 將 Spec Kit lifecycle for Jira 套件組加入社群型錄 (#5540)
+- 將 specview — Spec Kit 功能瀏覽器審查擴充功能加入社群型錄 (#5636)
+- fix(artifacts)：在 UTF-8 BOM 之後讀取產出物說明 (#5577)
+- 將 Spec Status 擴充功能更新至 v0.4.1 (#5576)
+- fix(presets)：僅在 Markdown 換行處拆分 replace-section 的行 (#5572)
+- fix(init)：重新初始化時保留其他已安裝的整合 (#5536)
+- fix(presets)：在 UTF-8 BOM 之後偵測命令 frontmatter (#5568)
+- chore：發佈 1.4.5，開始 1.4.6.dev0 開發 (#5573)
+
 ## [1.4.5] - 2026-11-25
 
 ### 變更

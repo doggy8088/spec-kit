@@ -99,6 +99,16 @@ specify init <project_name> --script ps
 specify init <project_name> --script py
 ```
 
+#### 為 PowerShell 7 做準備
+
+Windows PowerShell 5.1 目前仍受支援。它的支援將於下一個小版本棄用；目前還不需要 PowerShell 7。若要準備，請在尚未安裝 `pwsh` 時，安裝 [PowerShell 7 或更新版本](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows)。在 Windows 上，一種方式是：
+
+```powershell
+winget install --id Microsoft.PowerShell --source winget
+```
+
+開啟新的 shell，執行 `pwsh --version` 確認安裝。請使用 `pwsh` 執行 Spec Kit 的 PowerShell 指令碼，並更新以 `powershell.exe` 呼叫它們的專案或 CI 命令。PowerShell 7 會與 Windows PowerShell 5.1 並存安裝。
+
 ### CI 與 AI 代理框架
 
 對於沒有鍵盤、或 PTY 無法傳送方向鍵的環境，傳入 `--non-interactive`，讓初始化永遠不會卡在選擇器上：

@@ -241,6 +241,17 @@ steps:
 
 Shell `timeout` 必須是正數，預設為 `300` 秒。逾時會終止命令並讓步驟失敗。Shell 輸出會被擷取以供後續運算式使用。
 
+預設會以 locale 的偏好編碼解碼 stdout 與 stderr，若失敗則退回系統 locale 編碼。如此可保留既有工作流程的行為：相同的位元組在不同編碼下可能代表不同字元，因此仍由 locale 決定。請設定 `output_encoding`，改以具名的 Python 編解碼器嚴格解碼兩個串流：
+
+```yaml
+- id: version
+  type: shell
+  run: specify version
+  output_encoding: utf-8
+```
+
+適用於在舊版字碼頁（例如 Windows 上的 `cp1252` 或 `cp936`）下仍一律寫出 UTF-8 的 CLI。名稱必須是已知的文字編碼，命令執行前會先驗證。不符合該編碼的位元組會讓步驟失敗；`output_format: json` 會解析明確解碼後的 stdout，並在 `output.data` 中保留 Unicode 值。
+
 設定 `output_format: json` 可將 stdout 解析為具類型的 `output.data`。無效的 JSON（包含裸寫的 `NaN`、`Infinity` 與 `-Infinity` 常數）會讓步驟失敗，同時保留 `stdout`、`stderr` 與 `exit_code`。加引號的字串（例如 `"NaN"`）仍為有效。若無 `output_format`，stdout 仍為原始文字，且沒有 `data` 欄位。
 
 ## Shell 步驟環境變數

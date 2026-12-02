@@ -51,7 +51,6 @@ safe-outputs:
     max: 1
     allowed-files:
       - extensions/catalog.community.json
-      - docs/community/extensions.md
     protected-files:
       policy: blocked
       exclude:
@@ -228,6 +227,8 @@ sha256sum --check --strict /tmp/gh-aw/community-archive.sha256
     "documentation": "<documentation or repository README>",
     "changelog": "<changelog or empty string>",
     "license": "<license>",
+    "category": "<category, if declared>",
+    "effect": "<read-only or read-write, if declared>",
     "requires": {
       "speckit_version": "<speckit_version>"
     },
@@ -267,38 +268,15 @@ python3 -c "import json; json.load(open('extensions/catalog.community.json')); p
 
 若驗證失敗，修復 JSON 並在繼續前重新驗證。
 
-## 步驟 5 — 更新 `docs/community/extensions.md`
+## 步驟 5 — 型錄產生的社群文件
 
-編輯 `docs/community/extensions.md`，在 Community Extensions 表格中新增或更新一列。
-
-### 對於新增擴充功能
-
-依**擴充功能名稱的字母順序**插入新的一列：
-
-```
-| <Name> | <Description> | `<category>` | <Effect> | [<repo-name>](<repository-url>) |
-```
-
-依擴充功能的行為判斷類別：
-- `docs` — 讀取、驗證或產生規格產物
-- `code` — 審查、驗證或修改原始碼
-- `process` — 跨階段編排工作流程
-- `integration` — 與外部平台同步
-- `visibility` — 回報專案健康狀況或進度
-
-判斷效果：
-- `Read-only` — 僅產生報告
-- `Read+Write` — 修改專案檔案
-
-### 對於更新
-
-找到既有列並原地更新任何變更欄位。
+文件建置會直接從型錄產生社群擴充功能目錄與詳細頁面。請勿編輯 `docs/community/extensions.md` 或產生的文件。請在型錄中保留作者宣告的 `category` 與 `effect`；缺少這些選填欄位時直接省略，不要自行推斷。類別為自由格式；效果必須是 `read-only` 或 `read-write`。
 
 ## 步驟 6 — 建立拉取請求
 
 以這些變更建立拉取請求。使用此分支命名慣例：
 
-此儲存庫自有的 gh-aw 維護工作流程不執行貢獻者開啟中 PR 數量檢查，也不要求確認。在驗證成功且允許的型錄／文件檔案更新後，無論提交者或提交帳號的開啟中 PR 數量為何，都發出已設定的草稿 `create_pull_request` 安全輸出。
+此儲存庫自有的 gh-aw 維護工作流程不執行貢獻者開啟中 PR 數量檢查，也不要求確認。在驗證成功且允許的型錄更新後，無論提交者或提交帳號的開啟中 PR 數量為何，都發出已設定的草稿 `create_pull_request` 安全輸出。
 
 - **新增擴充功能：** `add-<extension-id>-extension`
 - **更新：** `update-<extension-id>-extension`
@@ -312,7 +290,6 @@ Add <Name> extension to community catalog
 
 Add <id> extension submitted by @<issue-author> to:
 - extensions/catalog.community.json (alphabetical order)
-- docs/community/extensions.md community extensions table
 
 Closes #<issue-number>
 ```
@@ -324,7 +301,6 @@ Update <Name> extension to v<version>
 
 Update <id> extension submitted by @<issue-author>:
 - extensions/catalog.community.json (version, download_url, etc.)
-- docs/community/extensions.md community extensions table
 
 Closes #<issue-number>
 ```
@@ -339,10 +315,10 @@ Closes #<issue-number>
 
 ## 重要規則
 
-- **字母順序很重要** — JSON 中的項目必須依 ID 排序，文件表格中的項目必須依名稱排序
+- **字母順序很重要** — JSON 中的項目必須依 ID 排序；文件在產生期間自動排序
 - **編輯後一律驗證 JSON** — 尾隨逗號或缺少大括號會破壞型錄
 - **使用 `Closes` 而非 `Fixes`** — `Closes #N` 是提交議題的正確關鍵字
 - **比對建議項目但仍要驗證** — 議題可能包含建議的 JSON 區塊，但務必對照實際儲存庫狀態驗證欄位值，而不是盲目信任提交者的 JSON
 - **更新時保留 `created_at`** — 保留原始值；只更新 `updated_at`
 - **更新時保留 `downloads` 與 `stars`** — 這些反映使用指標，不得重設
-- **不要修改任何其他檔案** — 僅 `extensions/catalog.community.json` 與 `docs/community/extensions.md`
+- **不要修改任何其他檔案** — 僅 `extensions/catalog.community.json`

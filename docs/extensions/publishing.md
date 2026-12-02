@@ -172,9 +172,11 @@ Spec Kit 使用內建安裝與探索來源的型錄堆疊。設定、發行中�
 
 1. 透過 Extension Submission 表單開啟 issue 時，GitHub 會套用 `triage-must-have` 判定。此進件自動化專屬於擴充功能提交，不會改變其他 issue 的手動分類標準。
 2. 維護者在 issue 分類期間審查該 issue，並套用獨立的 `extension-submission` 標籤，這會啟動自動化型錄驗證。在此公開儲存庫中，貢獻者無法自行套用該標籤，因此無需標記或重新請求——issue 只需在分類中等待。
-3. 自動化工作流程驗證提交內容，驗證通過時，會在 draft pull request 中更新 `extensions/catalog.community.json` 與 `docs/community/extensions.md`
+3. 自動化工作流程驗證提交內容，驗證通過時，會在 draft pull request 中更新 `extensions/catalog.community.json`
 4. 維護者審查產生的 pull request，核准後合併
 5. 你的擴充功能即可透過 `specify extension search` 被發現
+
+文件建置會直接從型錄產生[社群擴充功能目錄](../community/extensions.md)與每個項目的詳細頁面。請勿另外維護一份 Markdown 清單，也不要編輯產生的頁面。類別與效果是作者宣告的型錄中繼資料，不是推斷而來的權限。一般的 Pages 部署會在社群型錄變更後重建，而每週一 04:17 UTC 的共用重建會在建置時重新整理儲存庫星數，不會把星數寫回型錄。
 
 ### 維護者檢查什麼
 

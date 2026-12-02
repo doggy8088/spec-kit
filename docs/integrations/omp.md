@@ -24,7 +24,7 @@ Markdown 斜線命令會安裝在 `.omp/commands/` 之下。在代理的聊天�
 
 ## 執行期選項
 
-命令步驟可將逐步驟執行階段設定傳給 `omp --print`（請參閱[逐步驟整合設定](../reference/workflows.md#per-step-integration-configuration)）：
+命令步驟可將逐步驟執行階段設定傳給 `omp --print`（請參閱[逐步驟整合設定](../workflow-steps/types.md#per-step-integration-configuration)）：
 
 | `integration_options` 鍵 | OMP 旗標 | 值 |
 | ------------------------- | ------------ | ------------------------------------------------------------------------ |
