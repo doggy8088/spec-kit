@@ -57,6 +57,8 @@ specify init my-project --integration copilot --preset compliance
 
 ### 環境變數
 
+其他 Specify 元件使用的變數，請參閱[環境變數參考](../env-vars.md)。
+
 | 變數 | 說明 |
 | ----------------- | ------------------------------------------------------------------------ |
 | `SPECKIT_INTEGRATION_DEFAULT` | 覆寫 `specify init` 在省略 `--integration` 時使用的備援整合（互動提示預設值與非互動備援值）。將它設為任何已註冊的整合鍵（例如 `gemini`、`claude`）。無法辨識的值會被忽略並發出警告，並使用內建預設值（`copilot`）。明確的 `--integration <key>` 永遠優先。 |

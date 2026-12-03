@@ -186,9 +186,7 @@ specify extension add jira
 
 ### 私人 GitHub 託管型錄
 
-`GH_TOKEN` 或 `GITHUB_TOKEN` 會對 GitHub 託管的 URL（`raw.githubusercontent.com`、`github.com`、`api.github.com` 與 `codeload.github.com`）進行身分驗證。
-私人型錄 JSON 與擴充功能 ZIP 需要存取相關的儲存庫。
-非 GitHub 的型錄 URL 會在不使用這些憑證的情況下擷取。
+在 [`~/.specify/auth.json`](../reference/authentication.md) 中為型錄與下載主機設定 GitHub 提供者，將 `token_env` 設為 `GITHUB_TOKEN` 或 `GH_TOKEN`。只設定變數並不會啟用 Specify 身分驗證。私人型錄 JSON 與擴充功能 ZIP 需要存取相關的儲存庫。以下範例假設 `token_env` 為 `GITHUB_TOKEN`：
 
 ```bash
 export GITHUB_TOKEN=$(gh auth token)

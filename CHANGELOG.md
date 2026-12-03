@@ -2,6 +2,31 @@
 
 <!-- 在此註解下方插入新的變更記錄 -->
 
+## [1.4.7] - 2026-12-02
+
+### 變更
+
+- fix(scripts)：讓 Bash 版 feature.json 讀取器輸出 UTF-8 (#5594)
+- fix：隱藏佔位擴充功能的統計資料 (#5641) (#5642)
+- fix(workflows)：在 to_json 輸出中跳脫孤立代理字元 (#5637)
+- fix：以 UTF-8 輸出純文字 hook 脈絡 (#5627) (#5628)
+- feat：公告 PowerShell 5.1 即將棄用 (#5662)
+- feat(docs)：產生社群整合目錄 (#5659)
+- fix(workflows)：鏈式比較改為像 Python 一樣成對求值 (#5203)
+- feat(docs)：產生社群擴充功能目錄 (#5650)
+- fix(workflows)：全新 URL 安裝時使用專案檔案模式 (#5613)
+- docs：修正 Oh My Pi 工作流程設定連結 (#5612)
+- fix(presets)：容許 front matter 結尾標記後的行尾空白 (#5609)
+- fix(init)：共用基礎設施失敗時移除新建的專案目錄 (#5481)
+- 移除預設集時，重組或退役殘留的組合技能 (#5579)
+- fix(git)：在 PowerShell 5.1 上保留提交訊息中的雙引號 (#5606)
+- fix(extensions)：拒絕 download_url 不安全的歷史版本 (#5605)
+- fix(hermes)：在 build_exec_args 中使用 --format stream-json 並一律傳入 -q (#5604)
+- docs：將 spec-kit-codec 加入社群好友 (#5598)
+- feat(workflows)：為 shell 步驟新增可選用的 output_encoding (#5542)
+- fix(integrations)：讀取 integration.json 時接受 UTF-8 BOM (#5592)
+- chore：發佈 1.4.6，開始 1.4.7.dev0 開發 (#5657)
+
 ## [1.4.6] - 2026-12-01
 
 ### 變更

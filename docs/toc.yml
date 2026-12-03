@@ -8,6 +8,8 @@
       href: overview/history.md
     - name: 核心命令
       href: overview/core.md
+    - name: 環境變數
+      href: env-vars.md
     - name: MCP 伺服器
       href: overview/mcp.md
     - name: 成品
@@ -24,6 +26,8 @@
       href: guides/agentic-sdlc.md
     - name: 規格驅動開發
       href: quickstart.md
+    - name: 速查表
+      href: cheat-sheet.md
     - name: 代理式 SDD
       href: reference/agentic-sdd.md
     - name: 錯誤修正

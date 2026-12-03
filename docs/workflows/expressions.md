@@ -39,6 +39,8 @@ message: "{{ inputs.message | trim | upper }}"
 
 這是專用的運算式語言，並非完整的 Jinja2 或 Python。
 
+數字字面值接受科學記號，例如 `1e3` 與 `-2E-3`。具名值的清單可以重複索引，包含負索引，例如 `{{ inputs.matrix[0][-1] }}`。索引超出範圍時，鏈式索引會引發 `IndexError`；對非清單值索引則引發 `TypeError`。
+
 ## 篩選器
 
 | 篩選器   | 範例                                    | 行為                                                                                        |

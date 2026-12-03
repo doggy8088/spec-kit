@@ -45,12 +45,14 @@ Overview 的支援頁面位於 `overview/` 之下，`index.md` 仍為網站首�
 - `overview/history.md` - 專案歷史與管理
 - `toc.yml` - 目錄設定
 - `overview/core.md` - 核心 CLI 命令與共用專案設定
+- `env-vars.md` - Specify 與其輔助程式的環境變數
 - `overview/mcp.md` - 實驗性本機 stdio MCP 伺服器
 - `overview/artifacts.md` - 產出物清單與組合參考
 - `reference/authentication.md` - 身分驗證設定指南與參考
 - `how-to/local-development.md` - 在本機開發與檢查 Spec Kit
 - `installation.md` - 安裝指南
 - `quickstart.md` - 規格驅動開發導覽
+- `cheat-sheet.md` - 可列印的 Spec Kit 速查表
 - `guides/agentic-sdlc.md` - Spec Kit 如何將代理式與傳統 SDLC 實務應用於自身
 - `guides/bugfix.md` - 錯誤修正導覽
 - `guides/assessment.md` - 構想評估導覽
