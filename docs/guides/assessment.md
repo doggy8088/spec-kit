@@ -58,20 +58,20 @@ specify extension add assess
 | 判定 | 意義 | 下一步 |
 | --- | --- | --- |
 | `go` | 問題與證據已足夠，且有推薦的概念 | 決定是否採取行動；可選擇把軟體構想交給 SDD |
-| `needs-clarification` | 特定的未知事項仍阻礙站得住腳的決策 | 用缺漏的資訊精煉受影響的產出物 |
+| `needs-clarification` | 特定的未知事項仍阻礙站得住腳的決策 | 回答阻礙性的問題，並重新執行 `decision.md` 中指名的階段 |
 | `kill` | 這個構想目前不值得追求 | 保留記錄下來的理由；停下來本身就是成功的結果 |
 
 五份產出物都放在 `.specify/assessments/offline-mode/` 下。評估命令都不會修改原始碼。
 
-## 透過精煉產出物來釐清未知事項
+## 透過重新造訪指名階段來釐清未知事項
 
-一般流程是每個命令各跑一次。當某份產出物含有 `[NEEDS CLARIFICATION: ...]` 時，直接編輯該 Markdown 檔案，或在自由形式的聊天中請代理納入缺漏的資訊：
+若判定為 `needs-clarification`，請閱讀 `decision.md` 中的阻礙性問題與「**重新造訪階段**」項目。提供缺少的事實，並以相同的 slug 重新執行指名的階段。例如，若決策要求更有力的研究證據，請在重新執行時一併提供：
 
 ```text
-Update .specify/assessments/offline-mode/problem.md with these confirmed success metrics: <your metrics>. Update any dependent wording and revise decision.md if this resolves the blocker. Preserve source and confidence tags.
+/speckit-assess-research slug=offline-mode
 ```
 
-不要自動重新產生整個階段。請代理檢視新事實是否已解除阻礙，並據此修訂下游的評分表、判定或交接內容。重新執行命令屬於例外情況，例如取代一份已捨棄的草稿，而且未經確認不得覆寫既有產出物。
+該階段會套用慣用的提示詞與證據慣例。互動執行會在覆寫既有產出物之前先詢問；自動化執行則會拒絕覆寫。一旦更新後的產出物能回答阻礙性的問題，請重新執行 `/speckit-assess-decide slug=offline-mode` 以重新評估判定。
 
 ## 選用的 SDD 交接
 

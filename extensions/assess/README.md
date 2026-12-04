@@ -10,7 +10,7 @@
 
 每個構想都放在 `.specify/assessments/<slug>/` 下自己的目錄中，每個階段一份 Markdown 產出物：
 
-```
+```text
 .specify/assessments/<slug>/
 ├── intake.md      # /speckit-assess-intake   — 擷取原始構想
 ├── research.md    # /speckit-assess-research — 蒐集證據（並用證據挑戰構想）
@@ -26,8 +26,8 @@ flowchart LR
     A[intake] --> R[research] --> D[define] --> S[shape] --> C{decide}
     C -->|go| SPEC[/"/speckit-specify"/]
     C -->|kill| X[closed, recorded]
-    C -.->|needs-clarification| F[refine named artifact in place]
-    F -.->|then revise decision.md| C
+    C -.->|needs-clarification| F[Supply missing facts and rerun the named stage]
+    F -.->|reassess updated evidence| C
 ```
 
 ## 命令
@@ -52,24 +52,9 @@ flowchart LR
 
 ## 解決釐清事項
 
-正常流程是循序進行的，每個命令通常只執行**一次**：
+當 `decide` 回傳 `needs-clarification` 時，請閱讀阻礙性的問題與 `decision.md` 中的「**重新造訪階段**」項目。提供缺少的事實，並以相同的 slug 重新執行該階段，讓該階段的提示詞與證據慣例套用到新資訊上。保留來源與信心標籤（`ASSUMPTION` 與有引用的主張）。一旦更新後的產出物處理了阻礙事項，請再次執行 `decide` 以重新評估。
 
-```text
-intake → research → define → shape → decide
-```
-
-每個階段都會在 `.specify/assessments/<slug>/` 下寫入一份 Markdown 產出物。這些檔案保持可編輯。命令會保留既有的輸出範本：它們不會重寫先前的產出物，也不會自己執行那種精煉。`[NEEDS CLARIFICATION: …]` 標記是產出物中的缺口，不是從頭重新產生整個階段的訊號。
-
-請透過精煉既有檔案來解決它們：
-
-1. **直接編輯 Markdown**（填入缺少的指標、負責人、限制條件等），或
-2. **在自由形式的聊天中請代理**把缺少的資訊納入該產出物。
-
-接著詢問新資訊是否已解除阻礙，並更新任何依賴它的下游文字。這也包括 `decision.md`：你可以提供缺少的事實，請代理修訂評分表、理由、判定或交接內容。這是產出物精煉，不是命令迭代。
-
-加入證據時，請保留 research 階段已在使用的來源與信心標籤（`ASSUMPTION` 與有引用的主張）。不要捏造引用。
-
-重新執行較早的評估命令屬於例外情況（例如 slug 錯誤或草稿已捨棄之後），不是回應釐清標記的預設路徑。
+互動執行會在取代既有產出物之前先詢問。自動化執行會拒絕覆寫既有產出物。
 
 ## Slug 慣例
 
