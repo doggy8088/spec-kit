@@ -2,6 +2,32 @@
 
 <!-- 在此註解下方插入新的變更記錄 -->
 
+## [1.4.8] - 2026-12-04
+
+### 變更
+
+- chore(deps)：升級 codeql-action 群組，含 2 項更新 (#5698)
+- fix(workflows)：與布林值比較時，不再強制轉換數字字串 (#5629)
+- 取代 Markdown 區段時忽略 HTML 註解區塊 (#5683)
+- docs：新增 2026 年 11 月電子報 (#5707)
+- 將 Intake Authoring Governance 預設集更新至 v0.3.14 (#5706)
+- 將 Checkwright 擴充功能加入社群型錄 (#5704)
+- fix(cli)：保留確切的自我升級試運行命令 (#5675)
+- docs(assess)：將 decide 的需求釐清步驟對齊評估指南 (#5329)
+- 將 Secure Development Assurance Governance 預設集更新至 v0.1.11 (#5690)
+- 將 Spec Status 擴充功能更新至 v0.6.0 (#5691)
+- 將 DocGuard — CDD Enforcement 更新至 v0.51.0 (#5680)
+- docs：新增環境變數參考 (#5673)
+- 將 Superpowers Implementation Bridge 擴充功能更新至 v1.4.0 (#5671)
+- fix(workflows)：支援指數常數與鏈式清單索引 (#5624)
+- docs：新增可列印的 Spec Kit 速查表 (#5672)
+- fix(presets)：容許命令 front matter 結尾標記後的行尾空白 (#5660)
+- docs：將中文 README 對齊目前的流程探索 (#5653)
+- test：配合損壞的工作流程套件命名空間 (#5652)
+- fix(junie)：避免無關散文抑制 hook 命令備註 (#5602)
+- chore(deps)：將 astral-sh/setup-uv 從 10.3.3 升級至 10.4.0 (#5596)
+- chore：發佈 1.4.7，開始 1.4.8.dev0 開發 (#5670)
+
 ## [1.4.7] - 2026-12-02
 
 ### 變更
