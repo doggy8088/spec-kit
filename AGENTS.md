@@ -36,6 +36,13 @@
 [Workflow Step Design](design/workflow-step.md)。該文件涵蓋註冊、
 驗證、執行、恢復，以及已安裝的步驟套件。
 
+## 專案範圍的檔案系統 I/O
+
+在新增或變更專案根目錄下的檔案系統讀寫之前，請先閱讀
+[Scoped FileHelper and project policy](design/file-helper.md)。該文件定義了
+FileHelper 政策、專案專屬政策的交接，以及符號連結的限制。
+僅靠政策預檢，並不能保護其他輔助工具之後執行的 I/O。
+
 ## 測試可執行行為
 
 在變更不經 LLM 就能執行或控制執行的程式碼或設定之前，請先閱讀

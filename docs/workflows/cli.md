@@ -23,7 +23,7 @@ specify workflow run speckit -i spec="Build a kanban board with drag-and-drop ta
 
 輸入值遵循[輸入類型合約](api.md#輸入類型)。
 
-搭配 `--json` 時，會列印單一機器可讀的物件，而非格式化文字（省略此旗標時，預設輸出不變）：
+搭配 `--json` 時，若 CLI 已有執行結果，就會列印單一機器可讀的物件。以下是一次在審查關卡暫停的執行：
 
 ```bash
 specify workflow run my-pipeline.yml --json
@@ -35,11 +35,22 @@ specify workflow run my-pipeline.yml --json
   "workflow_id": "build-and-review",
   "status": "paused",
   "current_step_id": "review",
-  "current_step_index": 0
+  "current_step_index": 0,
+  "gate": {
+    "step_id": "review",
+    "message": "Review the proposed build.",
+    "options": [
+      "approve",
+      "reject"
+    ],
+    "choice": null
+  }
 }
 ```
 
-`workflow_id` 是 YAML 內部宣告的 `workflow.id`，而非檔案名稱。物件會完全依照所示方式列印：以兩個空格縮排美化列印，輸出到純文字的標準輸出，不含 Rich 標記，因此永遠可以解析。在 `--json` 模式下執行工作流程時，步驟原本會列印的任何進度（例如關卡提示，或提示詞步驟 CLI 子行程的輸出）都會重新導向到標準錯誤，因此標準輸出只承載 JSON 物件。請從標準輸出讀取物件；讓標準錯誤保持連接到終端機，或另行擷取。
+`workflow_id` 來自 YAML 的 `workflow.id`。若執行在關卡處暫停或中止，`gate` 物件會包含其提示、選項與選擇。對於等待決定的關卡，`choice` 為 `null`。
+
+CLI 會將 JSON 物件寫入標準輸出，並將步驟輸出（包括關卡提示）寫入標準錯誤。某些執行前的錯誤，例如無效的工作流程定義或格式錯誤的 `--input` 引數，會讓標準輸出保持空白，並在標準錯誤上回報錯誤。解析之前，請先檢查結束狀態，以及標準輸出是否含有酬載。
 
 對於 `failed` 與 `aborted` 的執行，酬載會包含 `error` 欄位，承載終止步驟的錯誤訊息：
 

@@ -146,7 +146,7 @@ MIT License - 請參閱 LICENSE 檔案
 ## 支援
 
 - **Issues**：<https://github.com/your-org/spec-kit-my-extension/issues>
-- **Spec Kit Docs**：<https://github.com/statsperform/spec-kit>
+- **Spec Kit Docs**：<https://github.github.io/spec-kit/>
 
 ## 變更紀錄
 
