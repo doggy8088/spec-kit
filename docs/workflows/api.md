@@ -196,6 +196,7 @@ flowchart LR
 
 - `state.json`——目前的執行狀態與步驟進度，包括每個步驟的輸出。使用 [`capture: true`](../workflow-steps/types.md#擷取命令與提示詞輸出) 擷取的輸出會以純文字儲存在此處。
 - `inputs.json`——已解析的輸入值
+- `workflow.yml`——執行開始時保存的工作流程定義，已套用專案覆蓋層。[`specify workflow definition`](cli.md#工作流程定義) 在回報根工作流程時會讀取這份快照。
 - `log.jsonl`——逐步執行日誌
 
 這讓 `specify workflow resume` 可以重播已完成的發生點，並在執行暫停（例如在關卡處）或失敗的未完成發生點繼續。
@@ -209,6 +210,7 @@ flowchart LR
 | 專案覆疊 | `.specify/workflows/overlays/{id}/*.yml` | YAML | 專案本地的工作流程編輯 |
 | 執行狀態 | `.specify/workflows/runs/{run_id}/state.json` | JSON | 持久化的執行狀態 |
 | 執行輸入 | `.specify/workflows/runs/{run_id}/inputs.json` | JSON | 已解析的輸入值 |
+| 執行定義 | `.specify/workflows/runs/{run_id}/workflow.yml` | YAML | 根工作流程定義的快照 |
 | 執行日誌 | `.specify/workflows/runs/{run_id}/log.jsonl` | JSONL | 僅附加的事件日誌 |
 | 型錄快取 | `.specify/workflows/.cache/*.json` | JSON | 快取的型錄項目（1 小時 TTL） |
 | 專案型錄 | `.specify/workflow-catalogs.yml` | YAML | 專案層級的型錄來源 |

@@ -206,11 +206,11 @@ specify extension add assess
 
 ## 媒體報導
 
-- [Open Source Friday: Spec Kit Part 2](https://www.youtube.com/watch?v=8hHCpNVLhmI)（2026 年 10 月 16 日）——Manfred Riem 與 Nicole Haugen 討論 Spec Kit 1.0 與擴充後的工具組。
-- [Living Specs in SpecKit](https://www.alfredo-perez.dev/blog/2026-10-15-living-specs)（2026 年 10 月 15 日）——Alfredo Perez 探討如何在專案演進過程中維護能力層級的規格。
-- [Spec Kit Customization Series](https://jesseliberty.com/2026/10/08/4-solutions-to-spec-kit-issues/)（2026 年 10 月 8–10 日）——Jesse Liberty 逐步介紹預設集與擴充功能撰寫，包含測試與發佈。
-- [From Spec-First to Enterprise-Ready: Extending GitHub Spec Kit](https://developer.microsoft.com/blog/from-spec-first-to-enterprise-ready-extending-github-spec-kit/)（2026 年 10 月 7 日）——Apoorv Gupta 說明如何透過預設集、擴充功能、套件組、工作流程與受管型錄進行企業自訂。
-- [Open Source Friday with Spec Kit](https://www.youtube.com/watch?v=2IArMAhkJcE)（2026 年 5 月 8 日）——與 Manfred Riem 一起介紹並示範 SDD。
+- [From User Story to Pull Request: Harness Engineering with GitHub Copilot](https://medium.com/@dkarthik2912/from-user-story-to-pull-request-harness-engineering-with-github-copilot-2a6cd8c51529)（2026 年 11 月 30 日）——Dinesh Kumar 展示 Spec Kit 產出物如何支援 Copilot 工程工作流程。
+- [How to set up GitHub Spec Kit (Windows, macOS and Linux)](https://www.pluginstackai.com/guides/spec-kit-setup/)（2026 年 11 月 27 日）——PluginStack 逐步介紹各支援平台上的安裝與設定。
+- [Getting Started with GitHub Spec Kit](https://www.tvaidyan.com/2026/11/25/getting-started-with-github-spec-kit/)（2026 年 11 月 25 日）——Tom Vaidyan 以訂單 CSV 匯出為例，逐步使用 Spec Kit。
+- [Build Flappy Ghost with Spec Kit, GitHub Copilot and Test-Driven Development](https://cloud-authority.com/build-flappy-ghost-with-spec-kit-github-copilot-and-test-driven-development)（2026 年 11 月 20 日）——Siddhesh Prabhugaonkar 以 Spec Kit 與測試驅動開發打造一款瀏覽器遊戲。
+- [Spec Kit now stamps a version on every skill it generates. Here's why that matters](https://dev.to/louis_esterhuizen_8aa8bb8/spec-kit-now-stamps-a-version-on-every-skill-it-generates-heres-why-that-matters-25oe)（2026 年 11 月 17 日）——Louis Esterhuizen 說明為產生的技能加入版本來源資訊的作法。
 
 ## Star 歷史
 

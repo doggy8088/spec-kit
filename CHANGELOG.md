@@ -2,6 +2,31 @@
 
 <!-- 在此註解下方插入新的變更記錄 -->
 
+## [1.4.9] - 2026-12-08
+
+### 變更
+
+- docs：列出保存的工作流程定義 (#5758)
+- fix(workflows)：保留 and/or 布林值，將預設值指向 default 篩選器 (#5686)
+- 將簡體中文預設集加入社群型錄 (#5756)
+- 將 Spec Status 擴充功能更新至 v0.6.1 (#5744)
+- 將 Agent Parity Governance 預設集更新至 v0.4.6 (#5755)
+- 將 A11Y Governance 預設集更新至 v0.4.7 (#5753)
+- 將 Agent BDD 擴充功能加入社群型錄 (#5752)
+- docs：將 kwant 加入社群好友 (#5722)
+- docs：釐清工作流程執行 JSON 結果 (#5748)
+- docs：在 init 範例中使用隨附的預設集 (#5747)
+- fix(git)：忽略 git-config.yml 值中的 YAML 註解 (#5733)
+- docs：讓程式代理能發現專案檔案系統原則 (#5716)
+- 識別 UTF-8 BOM 之後的區段標題與 frontmatter (#5693)
+- docs：修正擴充功能範本 README 中失效的 Spec Kit 文件連結 (#5713)
+- [preset] 將 Model Routing Governance 預設集更新至 v0.2.9 (#5745)
+- 將 Checkwright 擴充功能更新至 v0.73.0 (#5743)
+- 將 Kodrudder 擴充功能加入社群型錄 (#5736)
+- 將 Spec Flow-Forward 擴充功能加入社群型錄 (#5737)
+- [extension] 將 Multirepo Workspace Orchestration 擴充功能加入社群型錄 (#5639)
+- chore：發佈 1.4.8，開始 1.4.9.dev0 開發 (#5712)
+
 ## [1.4.8] - 2026-12-04
 
 ### 變更
