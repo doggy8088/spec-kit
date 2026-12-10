@@ -1,9 +1,9 @@
 ---
 description: 根據使用者需求，為目前功能產生自訂檢核清單。
 scripts:
-  sh: scripts/bash/check-prerequisites.sh --json --template checklist-template
-  ps: scripts/powershell/check-prerequisites.ps1 -Json -Template checklist-template
-  py: scripts/python/check_prerequisites.py --json --template checklist-template
+  sh: scripts/bash/check-prerequisites.sh --json --require-spec --template checklist-template
+  ps: scripts/powershell/check-prerequisites.ps1 -Json -RequireSpec -Template checklist-template
+  py: scripts/python/check_prerequisites.py --json --require-spec --template checklist-template
 ---
 
 ## 檢核清單目的：「英文的單元測試」
@@ -127,7 +127,7 @@ $ARGUMENTS
 
 5. **載入功能脈絡**：從 FEATURE_DIR 讀取：
    - spec.md：功能需求與範圍
-   - plan.md（若存在）：技術細節、相依性
+   - plan.md：技術細節、相依性
    - tasks.md（若存在）：實作任務
 
    **脈絡載入策略**：

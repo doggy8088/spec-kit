@@ -39,9 +39,9 @@ specify init my-project --integration copilot
 
 > **注意：** 需要 Python 3.11 以上版本。
 >
-> **Windows 注意事項：** PowerShell 指令碼以 Windows 內建的 Windows PowerShell 5.1（`powershell.exe`）為目標；離線搭建不需要 PowerShell 7（`pwsh`）。傳入 `--script ps` 可明確選用 PowerShell 指令碼；Windows 上的非互動式初始化預設即選用它們。Windows PowerShell 5.1 目前仍受支援，但其支援將於下一個小版本棄用。
+> **Windows 注意事項：** Windows 內建的 Windows PowerShell 5.1（`powershell.exe`）仍受支援，但已棄用。PowerShell 7 或更新版本（`pwsh`）在本次發行中並非離線搭建的必要條件，但自下一個次要版本起，執行 Spec Kit 的 PowerShell 指令碼將需要它。傳入 `--script ps` 可明確選用 PowerShell 指令碼；Windows 上的非互動式初始化預設即選用它們。
 >
-> 若要離線準備，請在已連線的機器上，依照 [Microsoft 的安裝指南](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows)下載 PowerShell 7 安裝程式或 ZIP，再傳送到目標機器。安裝它，或解壓縮 ZIP 並將其目錄加入 `PATH`。請參閱[移轉指引](../installation.md#preparing-for-powershell-7)。
+> 若要離線安裝 PowerShell 7 或更新版本，請在已連線的機器上，依照 [Microsoft 的安裝指南](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows)下載安裝程式或 ZIP，再傳送到目標機器。執行安裝程式，或解壓縮 ZIP 並將解壓後的目錄加入 `PATH`。請使用 `pwsh` 執行指令碼。另請參閱[安裝 PowerShell 7 或更新版本](../installation.md#安裝-powershell-7-或更新版本)。
 
 ## 元件型錄與來源
 

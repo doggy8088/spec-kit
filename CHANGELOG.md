@@ -2,6 +2,31 @@
 
 <!-- 在此註解下方插入新的變更記錄 -->
 
+## [1.5.0] - 2026-12-09
+
+### 變更
+
+- 釐清安裝指南中的 PowerShell 支援說明 (#5789)
+- feat：棄用 Windows PowerShell 5.1 支援 (#5788)
+- docs：釐清工作流程續跑的協調方式 (#5787)
+- 將 CodeNeter 加入社群整合型錄 (#5786)
+- 將帶有尾隨空白的 YAML 開頭分隔符視為 front matter（rep）(#5779)
+- fix：產生檢核清單前要求先有功能規格 (#5785)
+- 將 DocGuard — CDD Enforcement 更新至 v0.52.0 (#5784)
+- 將 Checkwright 擴充功能更新至 v0.77.0 (#5783)
+- 將 EPIC Framework Spec Quality 擴充功能加入社群型錄 (#5777)
+- 將 Quality Gates (Enforcement Layer) 擴充功能更新至 v0.7.1 (#5775)
+- 將 Checkwright 擴充功能更新至 v0.76.0 (#5774)
+- 將 Checkwright 擴充功能更新至 v0.75.0 (#5768)
+- docs：更新 In the news 條目 (#5767)
+- chore：釐清程式碼審查範圍 (#5766)
+- [預設集] 將 Cross-Platform Governance 預設集更新至 v0.2.6 (#5761)
+- fix：暫存範本無法讀取時中止計畫設定 (#5710)
+- 將 Checkwright 擴充功能更新至 v0.74.0 (#5760)
+- docs：釐清 specify check 的專案範圍與結束狀態 (#5739)
+- perf(scripts)：bash json_escape 無需跳脫時略過逐位元組迴圈 (#5430)
+- chore：發行 1.4.9，開始 1.4.10.dev0 開發 (#5762)
+
 ## [1.4.9] - 2026-12-08
 
 ### 變更

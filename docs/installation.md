@@ -99,15 +99,15 @@ specify init <project_name> --script ps
 specify init <project_name> --script py
 ```
 
-#### 為 PowerShell 7 做準備
+#### 安裝 PowerShell 7 或更新版本
 
-Windows PowerShell 5.1 目前仍受支援。它的支援將於下一個小版本棄用；目前還不需要 PowerShell 7。若要準備，請在尚未安裝 `pwsh` 時，安裝 [PowerShell 7 或更新版本](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows)。在 Windows 上，一種方式是：
+Windows PowerShell 5.1（`powershell.exe`）仍受支援，但已棄用。自下一個次要版本起，執行 Spec Kit 的 PowerShell 指令碼將需要 PowerShell 7 或更新版本（`pwsh`）。若要準備，請在尚未安裝 `pwsh` 時，安裝 [PowerShell 7 或更新版本](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows)。在 Windows 上，一種方式是：
 
 ```powershell
 winget install --id Microsoft.PowerShell --source winget
 ```
 
-開啟新的 shell，執行 `pwsh --version` 確認安裝。請使用 `pwsh` 執行 Spec Kit 的 PowerShell 指令碼，並更新以 `powershell.exe` 呼叫它們的專案或 CI 命令。PowerShell 7 會與 Windows PowerShell 5.1 並存安裝。
+開啟新的 shell，執行 `pwsh --version` 確認安裝。PowerShell 7 會與 Windows PowerShell 5.1 並存安裝。若要在 PowerShell 7 或更新版本中執行 Spec Kit 的 PowerShell 指令碼，請使用 `pwsh` 而非 `powershell.exe`。不需要移轉專案，但請更新任何明確以 `powershell.exe` 呼叫這些指令碼的本機或 CI 命令。
 
 ### CI 與 AI 代理框架
 
