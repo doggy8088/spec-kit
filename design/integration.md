@@ -52,7 +52,7 @@
 
 `registrar_config["args"]` 決定安裝後的參數語法；當原生版面有需要時，`command_filename()` 與 `setup()` 是覆寫點。請保持模式選擇、呼叫拼寫與註冊同步。代理專屬的版面與選項應放在整合程式碼與該代理的[整合指南](../docs/integrations/index.md)中。
 
-呼叫指令碼的核心範本，會在 `scripts:` frontmatter 中宣告 `sh`、`ps` 與 `py` 命令；範本處理會以選定的變體取代 `{SCRIPT}`。`py` 為選用；非互動式 init 在 POSIX 上預設為 `sh`，在 Windows 上預設為 `ps`。三者須維持等效的 stdout 行為。儲存庫中的所有 PowerShell 指令碼，以及由儲存庫範本產生的所有 PowerShell 功能，都必須以 Windows PowerShell 5.1 為目標。所有這類程式碼只能使用 Windows PowerShell 5.1 提供的語言功能、cmdlet、參數與執行期 API。實現時還必須考量 Windows PowerShell 5.1 的編碼、.NET Framework 與行程／執行期差異，同時保留與 Bash 及 Python 所需的行為一致性。PowerShell 行為變更的驗證證據，必須實際在 Windows PowerShell 5.1 上執行驗證，或以其他方式證明與 5.1 相容。隨附的擴充功能命令尚未使用這套核心範本指令碼路由。`__AGENT__` 與命令參照在算繪期間解析，不透過為每個代理新增包裝指令碼來處理。對於 `generic`，擴充功能註冊會解析保存下來的 `--commands-dir`，而非靜態註冊表中的佔位符；`--skills` 會把技能輸出到同一個目錄。已宣告資源的擴充功能命令會把這些檔案複製到其算繪後的 `SKILL.md` 輸出旁邊，而不會複製到其他命令格式中。
+呼叫指令碼的核心範本，會在 `scripts:` frontmatter 中宣告 `sh`、`ps` 與 `py` 命令；範本處理會以選定的變體取代 `{SCRIPT}`。`py` 為選用；非互動式 init 在 POSIX 上預設為 `sh`，在 Windows 上預設為 `ps`。三者須維持等效的 stdout 行為。儲存庫中的所有 PowerShell 指令碼，以及由儲存庫範本產生的所有 PowerShell 功能，都必須支援 PowerShell 7 及更新版本。保留與 Bash 及 Python 的行為一致性，並遵循[貢獻者測試指引](../CONTRIBUTING.md#測試確定性行為)所載的相容性與驗證要求。隨附的擴充功能命令尚未使用這套核心範本指令碼路由。`__AGENT__` 與命令參照在算繪期間解析，不透過為每個代理新增包裝指令碼來處理。對於 `generic`，擴充功能註冊會解析保存下來的 `--commands-dir`，而非靜態註冊表中的佔位符；`--skills` 會把技能輸出到同一個目錄。已宣告資源的擴充功能命令會把這些檔案複製到其算繪後的 `SKILL.md` 輸出旁邊，而不會複製到其他命令格式中。
 
 ## 外部適配器套件合約
 

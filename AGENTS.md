@@ -52,11 +52,10 @@ FileHelper 政策、專案專屬政策的交接，以及符號連結的限制。
 ## PowerShell 相容性
 
 儲存庫中的所有 PowerShell 指令碼，以及所有產生的 PowerShell
-功能，都必須以 Windows 隨附的 Windows PowerShell 5.1 為目標。新增或變更 PowerShell 程式碼時，只能使用 Windows PowerShell 5.1 提供
-的語法、cmdlet、參數與 .NET API。請考量
-編碼與其他執行環境差異，保留與 Bash 和 Python 實作之間必要的行為
-一致性，並為行為變更提供 Windows PowerShell
-5.1 的驗證證據。
+功能，都必須支援 PowerShell 7 及更新版本。請使用該最低版本提供的語法、cmdlet、
+參數與 .NET API。保留與 Bash 和 Python 之間的行為
+一致性，並遵循[貢獻者測試指引](CONTRIBUTING.md#測試確定性行為)
+提供 PowerShell 驗證證據。
 
 ## 分支與代理貢獻
 

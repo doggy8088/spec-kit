@@ -37,7 +37,7 @@
 
 1. Fork 並複製這個儲存庫
 1. 依照[本地開發指南](https://github.github.io/spec-kit/how-to/local-development.html)設定此 checkout 的 `.venv` 與可編輯安裝
-1. 確認 CLI 可以運作：`.venv/bin/specify --help`（Windows PowerShell：`.\.venv\Scripts\specify.exe --help`）
+1. 確認 CLI 可以運作：`.venv/bin/specify --help`（Windows 上的 PowerShell：`.\.venv\Scripts\specify.exe --help`）
 1. 建立一個新分支（見下方的[分支命名](#分支命名)）
 1. 進行你的變更、新增測試，並確保一切仍然運作
 1. 如有相關，用一個範例專案測試 CLI 功能
@@ -233,11 +233,13 @@ Copilot 會依產生的評估技能，針對功能請求進行評估。
 步驟。當既有測試已涵蓋變更的行為時，它們也算數。
 
 對於儲存庫維護或產生的 PowerShell
-功能的行為變更，必須附上來自 Windows PowerShell 5.1 的證據，或可重現的
-能展示 5.1 相容性的證據。儲存庫中的所有 PowerShell 指令碼
-以及所有產生的 PowerShell 功能，都必須以 Windows
-PowerShell 5.1 為目標。請對照該目標檢查語法、cmdlet 與參數的可用性、.NET Framework
+功能的行為變更，必須附上可重現的證據，證明與最低支援版本
+PowerShell 7 相容。儲存庫中的所有 PowerShell 指令碼
+以及所有產生的 PowerShell 功能，都必須支援 PowerShell
+7 及更新版本。請對照該基準檢查語法、cmdlet 與參數的可用性、.NET
 API、編碼，以及行程／執行期行為。
+
+儲存庫的測試套件與 CI 只在 PowerShell 7+（`pwsh`）上執行 PowerShell 測試。
 
 錯誤修正還需要一個迴歸測試，在修正前失敗、修正後通過
 。如果某個基線或執行路徑無法自動測試，
@@ -261,7 +263,7 @@ API、編碼，以及行程／執行期行為。
 ```
 
 當你變更代理中繼資料、上下文更新指令碼或整合接線時，執行這個檢查。
-在 Windows PowerShell 上，請改用 `.\.venv\Scripts\python.exe`，而非 `.venv/bin/python`。
+在 Windows 上的 PowerShell 中，請改用 `.\.venv\Scripts\python.exe`，而非 `.venv/bin/python`。
 請先完成[本地環境設定](https://github.github.io/spec-kit/how-to/local-development.html#1-prepare-the-checkout)。
 
 #### 執行完整的測試套件
@@ -272,13 +274,15 @@ API、編碼，以及行程／執行期行為。
 .venv/bin/python -m pytest tests -q
 ```
 
-在 Windows PowerShell 上：
+在 Windows 上的 PowerShell 中：
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests -q
 ```
 
 在 macOS 上，請使用 `LC_ALL=en_US.UTF-8 .venv/bin/python -m pytest tests -q`，讓 Bash 的 Unicode 處理使用 UTF-8 地區設定。
+
+安裝 PowerShell 7+ 並將 `pwsh` 放入 `PATH`，才能執行 PowerShell 案例。沒有 `pwsh` 時，這些案例在本機將被略過。設定 `SPECKIT_TEST_REQUIRE_PWSH=1`（如同 CI 的做法），可在缺少 `pwsh` 時改為失敗而非略過。已安裝但低於 7 的主機將無法通過版本檢查。
 
 明確的環境路徑可避免測試匯入另一個 checkout 的可編輯安裝。先從受影響的測試檔案開始；當變更需要更廣泛的迴歸覆蓋時，再執行完整套件。
 
@@ -323,7 +327,7 @@ CI 的 `lint.yml` ShellCheck 步驟目前只會回報並阻擋錯誤嚴重程度
 cd <temp-dir>/speckit-test
 ```
 
-在 Windows PowerShell 上，請改用 `.\.venv\Scripts\specify.exe`，而非 `.venv/bin/specify`。在你的代理中開啟產生的專案。若還需要從該目錄執行其他 CLI 命令，請使用原始 checkout 的 `.venv` 可執行檔絕對路徑，而非全域安裝的 `specify`。
+在 Windows 上的 PowerShell 中，請改用 `.\.venv\Scripts\specify.exe`，而非 `.venv/bin/specify`。在你的代理中開啟產生的專案。若還需要從該目錄執行其他 CLI 命令，請使用原始 checkout 的 `.venv` 可執行檔絕對路徑，而非全域安裝的 `specify`。
 
 #### 手動測試流程
 

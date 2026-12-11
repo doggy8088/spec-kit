@@ -1,8 +1,6 @@
 # 實作計畫：[FEATURE]
 
-**分支**：`[###-feature-name]` | **日期**：[DATE] |**規格**：[link]
-
-**輸入**：功能規格，來自 `/specs/[###-feature-name]/spec.md`
+**分支**：`[###-feature-name]` | **日期**：[DATE] | **規格**：[spec.md](./spec.md)
 
 **注意**：這份範本由 `__SPECKIT_COMMAND_PLAN__` 命令填入；其定義說明了執行工作流程。
 

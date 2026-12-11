@@ -4,7 +4,7 @@
 
 ## 1. 準備 Checkout
 
-安裝 [Python 3.11+](https://www.python.org/downloads/)、[uv](https://docs.astral.sh/uv/) 與 [Git](https://git-scm.com/downloads/)。複製你的 fork，並依照[分支命名指引](https://github.com/github/spec-kit/blob/main/CONTRIBUTING.md#branch-naming)在功能分支上工作。從該 checkout 的儲存庫根目錄執行以下設定。
+安裝 [Python 3.11+](https://www.python.org/downloads/)、[uv](https://docs.astral.sh/uv/) 與 [Git](https://git-scm.com/downloads/)。安裝 [PowerShell 7+](../installation.md#安裝-powershell-7-或更新版本)，以執行 PowerShell 範例或測試 PowerShell 指令碼變體。複製你的 fork，並依照[分支命名指引](https://github.com/github/spec-kit/blob/main/CONTRIBUTING.md#branch-naming)在功能分支上工作。從該 checkout 的儲存庫根目錄執行以下設定。
 
 在 macOS 或 Linux 上：
 
@@ -14,7 +14,7 @@ uv pip install --python .venv/bin/python -e .
 .venv/bin/specify --help
 ```
 
-在 Windows PowerShell 上：
+在 Windows 上（PowerShell 7+）：
 
 ```powershell
 uv sync --extra test
@@ -34,7 +34,7 @@ uv pip install --python .venv\Scripts\python.exe -e .
 .venv/bin/python -m pytest tests/test_agent_config_consistency.py -q
 ```
 
-在 Windows PowerShell 上：
+在 Windows 上：
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/test_agent_config_consistency.py -q
@@ -52,7 +52,7 @@ LC_ALL=en_US.UTF-8 .venv/bin/python -m pytest tests -q
 uvx ruff@0.15.0 check src tests
 ```
 
-Ruff 是獨立執行的 lint 工具；Spec Kit CLI 與 pytest 只能透過該 checkout 的 `.venv` 執行。正面與負面覆蓋率、迴歸證據、Windows PowerShell 5.1 相容性及其他檢查，請參閱[貢獻者測試指引](https://github.com/github/spec-kit/blob/main/CONTRIBUTING.md#testing-deterministic-behavior)。
+Ruff 是獨立執行的 lint 工具；Spec Kit CLI 與 pytest 只能透過該 checkout 的 `.venv` 執行。正面與負面覆蓋率、迴歸證據、PowerShell 7+ 相容性及其他檢查，請參閱[貢獻者測試指引](https://github.com/github/spec-kit/blob/main/CONTRIBUTING.md#testing-deterministic-behavior)。
 
 ## 3. 在獨立專案中測試 CLI
 
@@ -64,7 +64,7 @@ Ruff 是獨立執行的 lint 工具；Spec Kit CLI 與 pytest 只能透過該 ch
 .venv/bin/specify init /tmp/spec-kit-test --integration <key> --script sh
 ```
 
-在 Windows PowerShell 上，從 Spec Kit 儲存庫根目錄執行：
+在 Windows 上，從 Spec Kit 儲存庫根目錄執行：
 
 ```powershell
 .\.venv\Scripts\specify.exe init "$env:TEMP\spec-kit-test" --integration <key> --script ps
@@ -81,7 +81,7 @@ Ruff 是獨立執行的 lint 工具；Spec Kit CLI 與 pytest 只能透過該 ch
 "/path/to/spec-kit/.venv/bin/specify" extension add git
 ```
 
-在 Windows PowerShell 上：
+在 Windows 上：
 
 ```powershell
 & "C:\path\to\spec-kit\.venv\Scripts\specify.exe" --help

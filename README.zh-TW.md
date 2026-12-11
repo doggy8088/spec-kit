@@ -65,7 +65,7 @@ Spec Kit 內含社群型錄，組織也可以加入自己的精選來源。型�
 
 ## 開始使用
 
-你需要 Python 3.11+、[uv](https://github.github.io/spec-kit/install/uv.html)，以及一個在 Linux、macOS 或 Windows 上受支援的 AI 程式代理。
+你需要 Python 3.11+、[uv](https://github.github.io/spec-kit/install/uv.html)，以及一個在 Linux、macOS 或 Windows 上受支援的 AI 程式代理。PowerShell 指令碼（Windows 上的預設）需要 [PowerShell 7+](https://github.github.io/spec-kit/installation.html#安裝-powershell-7-或更新版本)。
 
 在終端機中執行這些命令來安裝 Spec Kit 並建立專案。這個範例使用 GitHub Copilot。
 

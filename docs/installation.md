@@ -2,10 +2,11 @@
 
 ## 前置條件
 
-- **Linux／macOS**（或 Windows；PowerShell script 現在不需 WSL 即可支援）
+- Linux、macOS 或 Windows
 - 一個[受支援的 AI 程式代理](integrations/index.md#選擇整合)。安裝需求請參閱你的整合頁面，或使用 [`none`](integrations/none.md) 建立與代理無關的鷹架。
 - [uv](https://docs.astral.sh/uv/) 用於套件管理（建議），或 [pipx](https://pipx.pypa.io/) 用於持久安裝
 - [Python 3.11+](https://www.python.org/downloads/)
+- 執行 PowerShell（`ps`）指令碼時（Windows 上的預設指令碼類型）需要 [PowerShell 7+](#安裝-powershell-7-或更新版本)
 - [Git](https://git-scm.com/downloads) *（選用——只有在啟用 git 擴充功能時才需要）*
 
 ## 安裝
@@ -101,13 +102,13 @@ specify init <project_name> --script py
 
 #### 安裝 PowerShell 7 或更新版本
 
-Windows PowerShell 5.1（`powershell.exe`）仍受支援，但已棄用。自下一個次要版本起，執行 Spec Kit 的 PowerShell 指令碼將需要 PowerShell 7 或更新版本（`pwsh`）。若要準備，請在尚未安裝 `pwsh` 時，安裝 [PowerShell 7 或更新版本](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows)。在 Windows 上，一種方式是：
+Spec Kit 的 PowerShell 指令碼需要 PowerShell 7 或更新版本（`pwsh`）。若尚未安裝 `pwsh`，請依照 [Microsoft 的安裝指示](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell)。在 Windows 上，一種方式是：
 
 ```powershell
 winget install --id Microsoft.PowerShell --source winget
 ```
 
-開啟新的 shell，執行 `pwsh --version` 確認安裝。PowerShell 7 會與 Windows PowerShell 5.1 並存安裝。若要在 PowerShell 7 或更新版本中執行 Spec Kit 的 PowerShell 指令碼，請使用 `pwsh` 而非 `powershell.exe`。不需要移轉專案，但請更新任何明確以 `powershell.exe` 呼叫這些指令碼的本機或 CI 命令。
+開啟新的 shell，執行 `pwsh --version` 確認安裝。不需要移轉專案，但請將任何明確以 `powershell.exe` 呼叫這些指令碼的本機或 CI 命令，改為使用 `pwsh`。若無法安裝 PowerShell，請在初始化專案時選擇 `--script py`。
 
 ### CI 與 AI 代理框架
 

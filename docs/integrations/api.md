@@ -128,7 +128,7 @@ class SampleIntegration(SkillsIntegration):
 
 較晚的技能產生 pass 可能略過已存在的 `SKILL.md`，包括由較早的命令註冊 pass 建立的檔案。在略過它的 pass 中，不會對該檔案呼叫 hook；請勿假設較晚的 pass 會重新處理每個已安裝的技能。這些 hook 針對 Spec Kit 產生的輸出，不是代理或使用者提供的無關技能。
 
-請優先使用這些 hook，而不是複製主機的渲染程式碼。產生的 PowerShell 功能必須保持與 Windows PowerShell 5.1 相容。
+請優先使用這些 hook，而不是複製主機的渲染程式碼。產生的 PowerShell 功能必須支援 PowerShell 7 及更新版本。
 
 ## 非互動式 CLI 分派
 

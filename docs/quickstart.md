@@ -10,6 +10,7 @@
 
 > [!NOTE]
 > 自動化 script 提供 Bash（`.sh`）、PowerShell（`.ps1`）與 Python（`.py`）三種變體。互動式 `specify init` 會提示你選擇一種；非互動執行（沒有 TTY，或 `--non-interactive`）預設使用你作業系統的 shell 變體。傳入 `--script sh|ps|py` 可明確選擇。
+> 執行 PowerShell 指令碼需要 [PowerShell 7+](installation.md#安裝-powershell-7-或更新版本)。
 
 這裡的流程步驟使用 GitHub Copilot 的預設 skills 模式（`/speckit-*`）。其他代理或模式，請見[命令呼叫](integrations/cli.md#命令呼叫方式)。請在代理的聊天中分別呼叫每個 `/speckit-*` skill，並在進到下一步之前檢視結果。這些是代理 skill，不是終端機命令；只有 CLI 安裝與專案設定使用終端機。
 
