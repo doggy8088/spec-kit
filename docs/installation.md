@@ -7,7 +7,7 @@
 - [uv](https://docs.astral.sh/uv/) 用於套件管理（建議），或 [pipx](https://pipx.pypa.io/) 用於持久安裝
 - [Python 3.11+](https://www.python.org/downloads/)
 - 執行 PowerShell（`ps`）指令碼時（Windows 上的預設指令碼類型）需要 [PowerShell 7+](#安裝-powershell-7-或更新版本)
-- [Git](https://git-scm.com/downloads) *（選用——只有在啟用 git 擴充功能時才需要）*
+- 從 `git+https://` URL 安裝或使用選用的 Git 擴充功能時，需要 `PATH` 上有 [Git](https://git-scm.com/downloads)。從 PyPI 安裝則不需要 Git。
 
 ## 安裝
 

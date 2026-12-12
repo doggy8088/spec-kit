@@ -43,7 +43,7 @@ Markdown 斜線命令會安裝在 `.omp/commands/` 之下。在代理的聊天�
     profile: work
     thinking: high
     tools: "read,bash"
-  model: "gpt-5"
+  model: "gpt-6.2-sol"
 ```
 
 `tools` 會選取 OMP 啟用的工具；它不是專屬允許清單，也不是安全邊界。OMP 仍可啟用不在清單中的已探索自訂工具與擴充功能註冊的工具，因此 `tools: read` 不保證唯讀存取。
