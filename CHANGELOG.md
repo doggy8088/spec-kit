@@ -2,6 +2,35 @@
 
 <!-- 在此註解下方插入新的變更記錄 -->
 
+## [1.5.1] - 2026-12-15
+
+### 棄用
+
+PowerShell 5.1 支援已棄用。下一個次要版本將要求 PowerShell 7 或更新版本。
+
+### 變更
+
+- 將 Architecture Governance 預設集更新至 v0.6.6 (#5864)
+- fix(workflows)：在狀態中保留帶括號的步驟 ID (#5841)
+- fix(extensions)：在 github 擴充功能 README 中以 URL 連結 git 擴充功能 README (#5847)
+- 將 Wiremark Wireframes 擴充功能加入社群型錄 (#5844)
+- 將 iSAQB Architecture Governance 預設集更新至 v0.2.6 (#5845)
+- 將 Checkwright 擴充功能更新至 v0.85.0 (#5843)
+- 將 Checkwright 擴充功能更新至 v0.80.0 (#5819)
+- fix(extensions)：在擴充功能資訊中顯示已安裝版本與停用狀態 (#5817)
+- docs：釐清安裝時何時需要 Git (#5816)
+- fix(self-upgrade)：辨識已搬移快取中的 uvx 環境 (#5801)
+- fix(bash)：保留 Windows 登錄檔層級優先順序 (#5812)
+- chore(deps)：將 astral-sh/setup-uv 從 10.4.0 升級至 10.4.2 (#5808)
+- feat(file-helper)：新增公開 stat 與就地位元組改寫 (#5493)
+- 將 Checkwright 擴充功能更新至 v0.79.0 (#5814)
+- docs：在整合範例中取代即將退役的 gpt-5 (#5802)
+- fix：將實作計畫連結至其功能規格 (#5806)
+- docs：要求 Spec Kit 指令碼使用 PowerShell 7 (#5795)
+- 將 Intake Review Governance 預設集更新至 v0.2.9 (#5807)
+- test：僅在 pwsh 上執行 PowerShell 涵蓋率 (#5794)
+- chore：發行 1.5.0，開始 1.5.1.dev0 開發 (#5793)
+
 ## [1.5.0] - 2026-12-09
 
 ### 變更
