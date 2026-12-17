@@ -63,7 +63,7 @@ $ARGUMENTS
 
 ### 1. 初始化分析背景
 
-從儲存庫根目錄執行一次 `{SCRIPT}`，並解析 JSON 中的 FEATURE_DIR 與 AVAILABLE_DOCS。推導絕對路徑：
+從儲存庫根目錄執行一次 `{SCRIPT}`，該次呼叫須設定 `SPECIFY_FEATURE_NO_PERSIST=1`，再解析 JSON 中的 FEATURE_DIR 與 AVAILABLE_DOCS。這樣可避免一次性的 `SPECIFY_FEATURE_DIRECTORY` 覆寫變更 `.specify/feature.json`，即使前置條件驗證失敗也一樣。推導絕對路徑：
 
 - SPEC = FEATURE_DIR/spec.md
 - PLAN = FEATURE_DIR/plan.md
