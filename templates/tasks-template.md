@@ -5,7 +5,7 @@ description: "功能實作的任務清單範本"
 
 # 任務：[FEATURE NAME]
 
-**輸入**：設計文件，來自 `/specs/[###-feature-name]/`
+**輸入**：[設計文件](./)
 
 **前置條件**：plan.md（必要）、spec.md（使用者故事必要）、research.md、data-model.md、contracts/
 
